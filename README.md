@@ -134,9 +134,5 @@ Print - весь экран, Shift+Print - область.
 | `sddm-kcm` | - | модуль настроек KDE |
 | `helvum` | `pavucontrol` | достаточно одного микшера |
 | `vlc` | `mpv` | легче, один плеер |
-
-## Если что-то не работает
-- Ошибки конфига: `hyprctl configerrors`
-- Панель: запустите `waybar` из терминала и прочитайте вывод
-- NVIDIA: `cat /sys/module/nvidia_drm/parameters/modeset` должно вывести `Y`
+должно вывести `Y`
 - Если ПК не просыпается после сна, удалите в `hypridle.conf` последний блок `listener`
