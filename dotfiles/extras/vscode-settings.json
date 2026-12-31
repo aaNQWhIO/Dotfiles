@@ -1,0 +1,15 @@
+{
+  "window.titleBarStyle": "native",
+  "window.menuBarVisibility": "toggle",
+  "workbench.colorTheme": "Default Light Modern",
+  "workbench.colorCustomizations": {
+    "editor.background": "#FAEFEA",
+    "activityBar.background": "#F5E3DC",
+    "sideBar.background": "#F5E3DC",
+    "statusBar.background": "#F5E3DC",
+    "editorGroupHeader.tabsBackground": "#F5E3DC",
+    "tab.inactiveBackground": "#EDD6CD",
+    "panel.background": "#F5E3DC",
+    "focusBorder": "#9E4A3A"
+  }
+}
