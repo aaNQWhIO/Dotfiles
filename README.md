@@ -131,8 +131,7 @@ Print - весь экран, Shift+Print - область.
 | `bibata-cursor-theme` | `bibata-cursor-theme-bin` | не нужна долгая сборка |
 | `brightnessctl` | - | на мониторе ПК не управляет яркостью |
 | `lxappearance`, `kvantum` | `nwg-look` | лишние |
-| `sddm-kcm` | - | модуль настроек KDE |
+| `sddm-kcm` | - | модуль настроек KDE |   
 | `helvum` | `pavucontrol` | достаточно одного микшера |
 | `vlc` | `mpv` | легче, один плеер |
 должно вывести `Y`
-- Если ПК не просыпается после сна, удалите в `hypridle.conf` последний блок `listener`
