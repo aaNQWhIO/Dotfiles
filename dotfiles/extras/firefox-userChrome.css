@@ -1,0 +1,8 @@
+:root {
+  --toolbar-bgcolor: #32302f !important;
+  --toolbar-color: #F5E3DC !important;
+  --lwt-accent-color: #32302f !important;
+  --lwt-text-color: #F5E3DC !important;
+}
+#navigator-toolbox, #TabsToolbar, #nav-bar { background: #32302f !important; color: #F5E3DC !important; }
+#TabsToolbar .titlebar-buttonbox-container { display: none !important; }

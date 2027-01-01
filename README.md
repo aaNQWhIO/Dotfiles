@@ -1,4 +1,12 @@
-# Arch Linux + Hyprland
+# Arch Linux + Hyprland на отдельном диске (Windows 11 на другом), GTX 1650 Super
+
+Рассчитано на Hyprland 0.57+ (конфиг на Lua). GTX 1650 Super (Turing) работает с `nvidia-open-dkms`.
+
+## 0. Перед установкой (в Windows)
+1. Сделайте резервную копию важных данных.
+2. Сохраните ключ восстановления BitLocker (или приостановите шифрование), отключите быстрый запуск.
+3. Отключите Secure Boot в BIOS.
+
 ## 1. Сеть и разметка
 ```
 ping -c 4 archlinux.org
@@ -9,7 +17,7 @@ cfdisk /dev/sdX                   # диск Arch (для NVMe: /dev/nvme0n1)
 На диске Arch (таблица GPT) создайте: EFI 1 ГиБ (тип EFI System) и корень на всё остальное (Linux filesystem).
 
 > Нумерация «диск 1 / диск 2» может не совпадать с именами в Linux. Диск с Windows узнаётся по разделам `ntfs`: его не трогайте.
-> `sdX1` и `sdX2` - разделы диска Arch.
+> `sdX1` и `sdX2` - разделы диска Arch (у NVMe: `nvme0n1p1`, `nvme0n1p2`).
 ```
 mkfs.fat -F32 /dev/sdX1
 mkfs.ext4 /dev/sdX2
@@ -31,16 +39,17 @@ ln -sf /usr/share/zoneinfo/Europe/Moscow /etc/localtime
 hwclock --systohc
 nano /etc/locale.gen        # раскомментируйте en_US.UTF-8 и ru_RU.UTF-8
 locale-gen
-echo "LANG=ru_RU.UTF-8" > /etc/locale.conf
+echo "LANG=en_US.UTF-8" > /etc/locale.conf
 printf 'KEYMAP=ru\nFONT=cyr-sun16\n' > /etc/vconsole.conf
 echo archlinux > /etc/hostname
 printf '127.0.0.1 localhost\n::1 localhost\n127.0.1.1 archlinux\n' > /etc/hosts
 systemctl enable NetworkManager fstrim.timer
 passwd
-useradd -m -G wheel -s /bin/bash username
-passwd username
+useradd -m -G wheel -s /bin/bash Lilo
+passwd Lilo
 EDITOR=nano visudo          # раскомментируйте %wheel ALL=(ALL:ALL) ALL
 ```
+`dhcpcd` не нужен: вместе с NetworkManager они конфликтуют.
 
 ## 4. Загрузчик
 ```
@@ -75,19 +84,17 @@ yay -S bibata-cursor-theme-bin visual-studio-code-bin
 rustup default stable
 chsh -s /usr/bin/fish        # по желанию
 ```
+В AUR в 2026 году были вредоносные пакеты: перед сборкой просматривайте PKGBUILD.
 
 ## 7. Конфиги
 1. `cd dotfiles && ./install.sh`
-2. Положите свою папку с изображениями в `/home`: должно получиться `/home/Images/Wallpaper/` и `/home/Images/Avatar/avatar.png`.
-   ```
-   sudo cp -r Images/. /home/Images/
-   sudo chown -R $USER: /home/Images
-   ```
-3. Обложки для плеера - в `/home/Images/Covers`, музыку - в `~/Music`.
+2. Содержимое своей папки `Images` скопируйте в `~/Pictures` (то есть `/home/Lilo/Pictures`):
+   `cp -r /путь/к/Images/. ~/Pictures/`. Должны получиться `~/Pictures/Wallpaper/` и `~/Pictures/Avatar/avatar.png`.
+3. Обложки для плеера - в `~/Pictures/Covers`, музыку - в `~/Music`.
 4. Тема SDDM из того же архива:
 ```
 sudo cp -r sddm-astronaut-theme /usr/share/sddm/themes/
-printf '[Theme]\nCurrent=sddm-astronaut-theme\nCursorTheme=Bibata-Modern-Ice\nCursorSize=18\n' | sudo tee /etc/sddm.conf
+printf '[Theme]\nCurrent=sddm-astronaut-theme\nCursorTheme=Bibata-Modern-Ice\nCursorSize=24\n' | sudo tee /etc/sddm.conf
 sudo mkdir -p /etc/sddm.conf.d
 printf '[General]\nInputMethod=qtvirtualkeyboard\n' | sudo tee /etc/sddm.conf.d/virtualkbd.conf
 ```
@@ -104,17 +111,17 @@ printf '[General]\nInputMethod=qtvirtualkeyboard\n' | sudo tee /etc/sddm.conf.d/
 - Плеер: кнопка 󰐎 запускает `~/Music`, 󰋩 меняет обложку (ПКМ - выбрать файл).
 
 ## Горячие клавиши (SUPER +)
-| Клавиша         | Действие                            |
-| --------------- | ----------------------------------- |
-| Q / F / B       | терминал / файлы / Firefox          |
-| R / E / X / A   | приложения / питание / буфер / звук |
-| D / N           | быстрая панель / уведомления        |
-| W / Z           | живые обои / плеер                  |
-| C / M           | закрыть окно / выйти из Hyprland    |
-| V, T / P / G    | плавающее / псевдотайл / группа     |
-| O / Shift+F     | полный экран / развернуть           |
-| S / Shift+S     | скрытый стол / отправить туда       |
-| 1-6 / Shift+1-6 | рабочие столы                       |
+| Клавиша | Действие |
+|---|---|
+| Q / F / B | терминал / файлы / Firefox |
+| R / E / X / A | приложения / питание / буфер / звук |
+| D / N | быстрая панель / уведомления |
+| W / Z | живые обои / плеер |
+| C / M | закрыть окно / выйти из Hyprland |
+| V, T / P / G | плавающее / псевдотайл / группа |
+| O / Shift+F | полный экран / развернуть |
+| S / Shift+S | скрытый стол / отправить туда |
+| 1-6 / Shift+1-6 | рабочие столы |
 
 Print - весь экран, Shift+Print - область.
 
@@ -131,6 +138,12 @@ Print - весь экран, Shift+Print - область.
 | `bibata-cursor-theme` | `bibata-cursor-theme-bin` | не нужна долгая сборка |
 | `brightnessctl` | - | на мониторе ПК не управляет яркостью |
 | `lxappearance`, `kvantum` | `nwg-look` | лишние |
-| `sddm-kcm` | - | модуль настроек KDE |   
+| `sddm-kcm` | - | модуль настроек KDE |
 | `helvum` | `pavucontrol` | достаточно одного микшера |
 | `vlc` | `mpv` | легче, один плеер |
+
+## Если что-то не работает
+- Ошибки конфига: `hyprctl configerrors`
+- Панель: запустите `waybar` из терминала и прочитайте вывод
+- NVIDIA: `cat /sys/module/nvidia_drm/parameters/modeset` должно вывести `Y`
+- Если ПК не просыпается после сна, удалите в `hypridle.conf` последний блок `listener`
