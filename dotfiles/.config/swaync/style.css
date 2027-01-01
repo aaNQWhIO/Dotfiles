@@ -1,6 +1,0 @@
-* { font-family: "JetBrainsMono Nerd Font"; color: #3D2B27; text-shadow: none; }
-.control-center, .notification-row .notification-background .notification { background: #F5E3DC; border: 1px solid #9E4A3A; border-radius: 6px; box-shadow: none; }
-.control-center { padding: 8px; }
-.control-center .notification-row .notification-background .notification { border-width: 1px; }
-.widget-title > button, .widget-dnd > switch, .close-button { background: #E6CBBF; border-radius: 6px; }
-.widget-dnd > switch:checked { background: #9E4A3A; }
