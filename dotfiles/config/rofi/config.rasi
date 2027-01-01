@@ -1,0 +1,24 @@
+configuration {
+    modi: "drun,run,filebrowser";
+    show-icons: true;
+    icon-theme: "Papirus";
+    display-drun: "Приложения";
+    display-run: "Команды";
+    display-filebrowser: "Файлы";
+    drun-display-format: "{name}";
+}
+* {
+    bg: #32302f; ink: #F5E3DC; brick: #F5E3DC; sand: #4a4543;
+    font: "JetBrainsMono Nerd Font 12";
+    background-color: transparent; text-color: @ink;
+}
+window { location: center; anchor: center; width: 620px; background-color: @bg; border: 2px; border-color: @brick; border-radius: 0px; }
+mainbox { padding: 16px; spacing: 12px; children: [inputbar, message, listview]; }
+inputbar { padding: 10px; spacing: 10px; background-color: @sand; border-radius: 6px; children: [prompt, entry]; }
+prompt { text-color: @brick; }
+entry { placeholder: "Поиск…"; placeholder-color: #9C8C87; }
+listview { lines: 8; columns: 1; fixed-height: true; dynamic: false; scrollbar: false; spacing: 4px; }
+element { padding: 8px; spacing: 10px; border-radius: 6px; }
+element selected { background-color: @sand; }
+element-text, element-icon { text-color: inherit; }
+element-icon { size: 24px; }

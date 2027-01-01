@@ -1,0 +1,75 @@
+[env]
+TERM = "xterm-256color"
+
+[terminal.shell]
+program = "/usr/bin/fish"
+args = ["--login"]
+
+[window]
+opacity = 0.9
+padding = { x = 16, y = 16 }
+
+[font]
+size = 13.0
+normal = { family = "JetBrainsMono Nerd Font" }
+
+[scrolling]
+history = 5000
+
+[colors.primary]
+background = "#32302f"
+foreground = "#F5E3DC"
+
+[colors.normal]
+black = "#333333"
+red = "#8F8582"
+green = "#8F8582"
+yellow = "#8F8582"
+blue = "#8F8582"
+magenta = "#8F8582"
+cyan = "#8F8582"
+white = "#AFAFAF"
+
+[colors.bright]
+black = "#6B6361"
+red = "#BFB2AE"
+green = "#BFB2AE"
+yellow = "#BFB2AE"
+blue = "#BFB2AE"
+magenta = "#BFB2AE"
+cyan = "#BFB2AE"
+white = "#FFFFFF"
+
+[colors.selection]
+background = "#F5E3DC"
+text = "#32302f"
+
+[[keyboard.bindings]]
+key = "V"
+mods = "Control|Shift"
+action = "Paste"
+
+[[keyboard.bindings]]
+key = "м"
+mods = "Control|Shift"
+action = "Paste"
+
+[[keyboard.bindings]]
+key = "C"
+mods = "Control|Shift"
+action = "Copy"
+
+[[keyboard.bindings]]
+key = "с"
+mods = "Control|Shift"
+action = "Copy"
+
+[[keyboard.bindings]]
+key = "V"
+mods = "Control"
+action = "Paste"
+
+[[keyboard.bindings]]
+key = "м"
+mods = "Control"
+action = "Paste"

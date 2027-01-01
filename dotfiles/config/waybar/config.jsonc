@@ -1,0 +1,42 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 34,
+  "margin": "5 10 0 10",
+  "spacing": 6,
+  "modules-left": ["ext/workspaces", "cpu", "custom/gpu"],
+  "modules-center": ["custom/cava"],
+  "modules-right": ["tray", "hyprland/language", "pulseaudio", "custom/notifications", "clock", "custom/panel"],
+
+  // ext/workspaces вместо hyprland/workspaces: клики в Waybar 0.15.0 не работают с Lua-конфигом
+  "ext/workspaces": {
+    "format": "{icon}",
+    "sort-by-id": true,
+    "on-click": "activate",
+    "format-icons": { "1": "一", "2": "二", "3": "三", "4": "四", "5": "五", "6": "六", "magic": "秘", "special:magic": "秘" }
+  },
+  "cpu": { "interval": 3, "format": "󰻠 CPU {usage}%" },
+  "custom/gpu": { "exec": "~/.config/waybar/scripts/gpu.sh", "return-type": "json", "restart-interval": 10 },
+  "custom/cava": {
+    "exec": "~/.config/waybar/scripts/cava.sh",
+    "on-click": "playerctl play-pause",
+    "on-scroll-up": "playerctl next",
+    "on-scroll-down": "playerctl previous",
+    "tooltip": false
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟",
+    "format-icons": { "headphone": "󰋋", "default": ["󰕿", "󰖀", "󰕾"] },
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-click-right": "~/.config/hypr/scripts/audio.sh"
+  },
+  "clock": {
+    "format": "{:%d.%m.%Y  <b>%H:%M</b>}",
+    "tooltip-format": "<tt>{calendar}</tt>"
+  },
+  "custom/notifications": { "format": "󰂚", "on-click": "swaync-client -t -sw", "on-click-right": "swaync-client -C", "tooltip": false },
+  "custom/panel": { "format": "󰐥", "on-click": "pkill -f '^python3 .*panel\\.py' || ~/.config/hypr/scripts/panel.py", "tooltip": false },
+  "hyprland/language": { "format-en": "EN", "format-ru": "RU", "on-click": "hyprctl switchxkblayout all next" },
+  "tray": { "icon-size": 14, "spacing": 6 }
+}

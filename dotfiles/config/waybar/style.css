@@ -1,0 +1,18 @@
+/* Как в первом конфиге: чёрная панель с рамками #F5E3DC */
+* { font-family: "JetBrainsMono Nerd Font", "Noto Sans CJK SC"; font-size: 14px; min-height: 0; border: none; border-radius: 0; box-shadow: none; text-shadow: none; }
+window#waybar { background: transparent; color: #F5E3DC; }
+window#waybar > box { background: #000000; border: 1.5px solid #F5E3DC; border-radius: 6px; padding: 3px 0; }
+#workspaces { margin-left: 14px; border: 1px solid #F5E3DC; }
+#workspaces button { color: #F5E3DC; padding: 0 11px; }
+#workspaces button:hover { background: #32302f; }
+#workspaces button.active { background: #F5E3DC; color: #000000; }
+#workspaces button.urgent { background: #9C8C87; color: #000000; }
+#cpu, #custom-gpu, #tray, #language, #pulseaudio, #clock, #custom-notifications, #custom-panel {
+  padding: 0 10px; border: 1px solid #F5E3DC; border-radius: 6px;
+}
+#custom-panel { margin-right: 14px; }
+#custom-cava { font-family: monospace; letter-spacing: 2px; background: #F5E3DC; color: #000000; border-radius: 6px; padding: 0 8px; }
+#pulseaudio.muted { color: #9C8C87; border-color: #9C8C87; }
+#custom-gpu.hot { background: #F5E3DC; color: #000000; }
+tooltip { background: #000000; border: 1px solid #F5E3DC; border-radius: 6px; }
+tooltip label { color: #F5E3DC; }
